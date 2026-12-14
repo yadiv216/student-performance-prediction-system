@@ -1,0 +1,9 @@
+Training summary (included synthetic demonstration dataset)
+Rows: 600
+Training rows: 480
+Test rows: 120
+Test accuracy: 65.83%
+Confusion matrix labels: Poor, Average, Good
+[[15, 8, 0], [8, 25, 7], [0, 18, 39]]
+
+Important: dataset is synthetic and intended only for software demonstration.

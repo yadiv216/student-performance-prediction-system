@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Home | Student Performance Predictor{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-4">
+  <span class="eyebrow">MACHINE LEARNING · FLASK WEB APPLICATION</span>
+  <h1 class="display-6 fw-bold mt-2">Understand performance. Support progress.</h1>
+  <p class="lead mb-0">Enter the student's academic details to estimate a performance category.</p>
+</section>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card app-card">
+      <div class="card-body p-4">
+        <h2 class="h4 mb-1">Student Details</h2>
+        <p class="text-secondary mb-4">All fields are required. Enter values within the specified ranges.</p>
+        <form method="POST" action="{{ url_for('predict') }}">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="study_hours" class="form-label">Study hours per day</label>
+              <input class="form-control" type="number" id="study_hours" name="study_hours" min="0" max="24" step="0.1" required value="{{ form_data.get('study_hours', '') if form_data else '' }}" placeholder="e.g. 5">
+              <div class="form-text">0 to 24 hours</div>
+            </div>
+            <div class="col-md-6">
+              <label for="attendance" class="form-label">Attendance (%)</label>
+              <input class="form-control" type="number" id="attendance" name="attendance" min="0" max="100" step="0.1" required value="{{ form_data.get('attendance', '') if form_data else '' }}" placeholder="e.g. 85">
+              <div class="form-text">0 to 100%</div>
+            </div>
+            <div class="col-md-6">
+              <label for="previous_marks" class="form-label">Previous exam marks</label>
+              <input class="form-control" type="number" id="previous_marks" name="previous_marks" min="0" max="100" step="0.1" required value="{{ form_data.get('previous_marks', '') if form_data else '' }}" placeholder="e.g. 78">
+              <div class="form-text">0 to 100 marks</div>
+            </div>
+            <div class="col-md-6">
+              <label for="assignment_completion" class="form-label">Assignment completion (%)</label>
+              <input class="form-control" type="number" id="assignment_completion" name="assignment_completion" min="0" max="100" step="0.1" required value="{{ form_data.get('assignment_completion', '') if form_data else '' }}" placeholder="e.g. 90">
+              <div class="form-text">0 to 100%</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg mt-4 w-100" type="submit">Predict Performance</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card app-card h-100">
+      <div class="card-body p-4">
+        <h2 class="h5">How it works</h2>
+        <ol class="steps">
+          <li>Enter the student's details.</li>
+          <li>The trained Decision Tree model analyses the values.</li>
+          <li>View the predicted category.</li>
+          <li>Find saved predictions in History.</li>
+        </ol>
+        <div class="note-box mt-4">
+          <strong>Note</strong>
+          <p class="mb-0 small">This is an educational estimate based on the included sample dataset, not a guaranteed result or a formal academic assessment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

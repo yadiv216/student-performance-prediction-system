@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div><span class="eyebrow">SAVED RECORDS</span><h1 class="h2 fw-bold mt-1 mb-0">Prediction History</h1></div>
+  <a class="btn btn-primary" href="{{ url_for('home') }}">New Prediction</a>
+</div>
+<div class="card app-card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>ID</th><th>Date</th><th>Study hours</th><th>Attendance</th><th>Previous marks</th><th>Assignments</th><th>Prediction</th><th></th></tr></thead>
+      <tbody>
+      {% for row in records %}
+        <tr>
+          <td>#{{ row.id }}</td><td>{{ row.created_at }}</td><td>{{ row.study_hours }}</td>
+          <td>{{ row.attendance }}%</td><td>{{ row.previous_marks }}</td><td>{{ row.assignment_completion }}%</td>
+          <td><span class="pill pill-{{ row.predicted_performance|lower }}">{{ row.predicted_performance }}</span></td>
+          <td><a href="{{ url_for('prediction_detail', prediction_id=row.id) }}">Details</a></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="text-center text-secondary py-5">No predictions have been saved yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

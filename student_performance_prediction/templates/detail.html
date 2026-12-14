@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Prediction #{{ record.id }}{% endblock %}
+{% block content %}
+<div class="mb-4"><a href="{{ url_for('history') }}" class="text-decoration-none">← Back to history</a></div>
+<div class="card app-card mx-auto detail-card">
+  <div class="card-body p-4 p-md-5">
+    <span class="eyebrow">PREDICTION RECORD #{{ record.id }}</span>
+    <h1 class="h2 fw-bold mt-2">Individual Prediction Details</h1>
+    <div class="result-badge result-{{ record.predicted_performance|lower }} my-3">{{ record.predicted_performance }}</div>
+    <p class="text-secondary">Created on {{ record.created_at }}</p>
+    <hr>
+    <dl class="row mb-0">
+      <dt class="col-sm-7">Study hours per day</dt><dd class="col-sm-5">{{ record.study_hours }}</dd>
+      <dt class="col-sm-7">Attendance</dt><dd class="col-sm-5">{{ record.attendance }}%</dd>
+      <dt class="col-sm-7">Previous exam marks</dt><dd class="col-sm-5">{{ record.previous_marks }}</dd>
+      <dt class="col-sm-7">Assignment completion</dt><dd class="col-sm-5">{{ record.assignment_completion }}%</dd>
+      <dt class="col-sm-7">Predicted performance</dt><dd class="col-sm-5">{{ record.predicted_performance }}</dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}
